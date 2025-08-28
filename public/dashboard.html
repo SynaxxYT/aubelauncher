@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nebula - Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">✨ Nebula</div>
+    <div class="user-info">
+      <img id="user-photo" class="avatar" src="" alt="User Photo">
+      <span id="user-name"></span>
+      <a href="/logout" class="logout-btn">Déconnexion</a>
+    </div>
+  </nav>
+
+  <main class="dashboard">
+    <h1>Bienvenue 👋 <span id="welcome-name"></span></h1>
+    <p>Accédez rapidement à vos applications Google :</p>
+
+    <div class="grid">
+      <a href="https://drive.google.com" target="_blank" class="card">
+        <span class="material-icons">cloud</span>
+        <span>Drive</span>
+      </a>
+
+      <a href="https://docs.google.com/document" target="_blank" class="card">
+        <span class="material-icons">description</span>
+        <span>Docs</span>
+      </a>
+
+      <a href="https://docs.google.com/spreadsheets" target="_blank" class="card">
+        <span class="material-icons">grid_on</span>
+        <span>Sheets</span>
+      </a>
+
+      <a href="https://docs.google.com/presentation" target="_blank" class="card">
+        <span class="material-icons">slideshow</span>
+        <span>Slides</span>
+      </a>
+
+      <a href="https://mail.google.com" target="_blank" class="card">
+        <span class="material-icons">mail</span>
+        <span>Gmail</span>
+      </a>
+
+      <a href="https://calendar.google.com" target="_blank" class="card">
+        <span class="material-icons">event</span>
+        <span>Agenda</span>
+      </a>
+
+      <a href="https://www.google.com" target="_blank" class="card">
+        <span class="material-icons">search</span>
+        <span>Rechercher</span>
+      </a>
+    </div>
+  </main>
+
+  <script>
+  fetch("/api/user")
+    .then(res => res.json())
+    .then(user => {
+      if (user) {
+        document.getElementById("user-name").textContent = user.displayName;
+        document.getElementById("welcome-name").textContent = user.displayName;
+        if (user.photos && user.photos.length > 0) {
+          document.getElementById("user-photo").src = user.photos[0].value;
+        } else {
+          document.getElementById("user-photo").src = "https://www.gravatar.com/avatar?d=mp";
+        }
+      }
+    });
+</script>
+
+</body>
+</html>
